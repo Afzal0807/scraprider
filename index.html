@@ -41,6 +41,20 @@
 .hud{padding-top:calc(10px + var(--tgt,0px))!important;padding-left:calc(12px + var(--tgl,0px))!important;padding-right:calc(12px + var(--tgr,0px))!important}
 .ctrls{padding-bottom:calc(12px + var(--tgb,0px) + var(--nb,0px))!important;padding-left:calc(12px + var(--tgl,0px))!important;padding-right:calc(12px + var(--tgr,0px))!important}
 #mm{bottom:calc(var(--gas) + var(--jump) + 24px + var(--tgb,0px) + var(--nb,0px))!important}
+/* Телефон боком: кнопки компактнее, мини-карта внизу между кнопками, а не посреди экрана */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--gas:clamp(64px,21vh,96px)!important;--pad:clamp(52px,17vh,80px)!important;--jump:52px!important}
+  body.bs-s{--gas:clamp(56px,18vh,84px)!important;--pad:clamp(46px,15vh,70px)!important;--jump:46px!important}
+  body.bs-l{--gas:clamp(74px,25vh,112px)!important;--pad:clamp(60px,20vh,92px)!important;--jump:60px!important}
+  #mm{height:44px!important;bottom:calc(12px + var(--tgb,0px) + var(--nb,0px) + (var(--pad) - 44px) / 2)!important;
+      width:min(520px, calc(100% - 3 * var(--pad) - var(--gas) - 96px - var(--tgl,0px) - var(--tgr,0px)))!important}
+  .hud{padding-top:calc(6px + var(--tgt,0px))!important;gap:8px!important}
+  .hud .chip{font-size:12px}
+  .hud .big{font-size:19px}
+  .parts{width:150px!important;gap:1px!important;padding:4px 8px!important}
+  .parts .bar{font-size:11px;line-height:1.15}
+  .ib{width:38px!important;height:38px!important}
+}
 .ov{padding-top:calc(16px + var(--tgt,0px))!important;padding-bottom:calc(16px + var(--tgb,0px))!important}
 </style>
 <script>
