@@ -338,7 +338,7 @@ zh:{sub:'废铁摩托。冲到终点，再修好它。',intro:'落地太猛会�
  stitle:'设置',slang:'语言',ssound:'声音',smaster:'总音量',ssfx:'音效',smus:'音乐',sctrl:'操控',ssize:'按钮大小',ssm:'小',smd:'中',slg:'大',sop:'按钮透明度',sleft:'油门和刹车放左边（左手模式）',svib:'撞击时振动（安卓）',
  play:'开始游戏',chooseworld:'选择世界',mainmenu:'← 主菜单',toworlds:'← 世界',wlocked:'先通过上一个世界',sdiff:'难度',deasy:'简单',dnorm:'普通',dhard:'硬核',ddesc:{easy:'摩托结实，翘头自动保持平衡，风小。金币 ×0.7。',normal:'猛烈落地会摔坏车轮，风和泥地影响明显。',hard:'零件很快损坏，翘头靠自己平衡，大风，标准时间更严。金币 ×1.5。'},sview:'画面',sghost:'纪录幽灵',smini:'小地图',sshake:'撞击震屏',szoom:'镜头',snear:'更近',snorm:'正常',sfar:'更远',sprog:'进度',sreset:'重置进度',sreset2:'确定吗？再点一次（1/2）',sreset3:'最后警告！再点一次',sresetd:'进度已重置',sresetn:'将删除纪录、幽灵、金币、升级和已解锁关卡。',date:'zh-CN'}
 };
-const CFG_DEF={diff:'normal',lang:null,vol:80,sfx:100,mus:60,btn:'m',op:100,left:false,vib:true,ghost:true,mini:true,shake:true,zoom:'n'};
+const CFG_DEF={diff:'normal',lang:null,vol:80,sfx:100,mus:60,btn:'m',op:100,left:false,vib:true,ghost:true,mini:true,shake:true,zoom:'f'};
 const cfg=(()=>{let c;try{c=JSON.parse(localStorage.getItem('moto-cfg')||'null')}catch(e){}c=Object.assign({},CFG_DEF,c||{});
   if(!c.lang){const l=(navigator.language||'en').toLowerCase();c.lang=l.startsWith('zh')?'zh':/^(ru|uz|kk|be|uk|ky|tg)/.test(l)?'ru':'en'}return c})();
 const DIFF={ // сложность: порог удара (м/с), множитель поломок, удержание «козла», демпфирование, ветер, грязь, норматив, монеты
@@ -349,6 +349,8 @@ const DF=()=>DIFF[cfg.diff]||DIFF.normal;
 const trCache={};const trOf=i=>trCache[i]||(trCache[i]=buildTrack(LEVELS[i].ops));
 const parOf=i=>Math.round((LEVELS[i].par||trOf(i).fin/8.5)*DF().par);
 const saveCfg=()=>{try{localStorage.setItem('moto-cfg',JSON.stringify(cfg))}catch(e){}};
+/* Камера «Дальше» по умолчанию: один раз переключаем и тем, у кого уже сохранено «Обычно». */
+if(cfg.zoomv!==2){cfg.zoom='f';cfg.zoomv=2;saveCfg()}
 function T(k,...a){const d=I18N[cfg.lang]||I18N.ru;let v=d[k]!==undefined?d[k]:I18N.ru[k];if(typeof v==='string')v=v.replace(/\{(\d)\}/g,(m,i)=>a[+i]);return v}
 const lvName=i=>T('levelsN')[LID(i)];
 const lvLabel=i=>cfg.lang==='zh'?'第 '+(i+1)+' 关 · '+lvName(i):T('level')+' '+(i+1)+' · '+lvName(i);
