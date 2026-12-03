@@ -7,7 +7,7 @@
 <script>
 /* Автообновление: GitHub и Telegram держат старую копию страницы до 10 минут.
    При запуске сверяем версию с version.json и, если вышла новая, один раз перезагружаемся со свежей копией. */
-window.GAME_VERSION='2026-12-03-5';
+window.GAME_VERSION='2026-12-03-6';
 (function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(j&&j.v&&j.v!==window.GAME_VERSION&&!sessionStorage.getItem('upd-'+j.v)){sessionStorage.setItem('upd-'+j.v,'1');
     location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(function(){})}catch(e){}})();
@@ -331,7 +331,7 @@ ru:{sub:'Байк из металлолома. Доедь — и почини.',
  htips:'Советы',tips:['На подъёмах наклоняйся вперёд, иначе байк опрокинется.','В полёте газ поднимает нос, тормоз опускает. Приземляйся на оба колеса или сначала на заднее.','Застрял — откатись задним ходом и разгонись или подпрыгни.'],
  hparts:'Поломки',partsH:['<b>Колёса</b> трескаются от жёстких приземлений и отлетают на 0%.','<b>Вилка</b> страдает от ударов передним колесом: подвеска мякнет, на 0% колесо отваливается.','<b>Руль</b> гнётся — наклоны слабее.','<b>Глушитель</b> бьётся днищем о землю: дымит, мотор теряет мощность.','Поломки после финиша переходят на следующий уровень. После аварии байк снова такой, каким был на старте.'],
  hcoins:'Монеты',coinsnote:'Монеты тратятся в гараже: ремонт — около 1 монеты за 1% целостности, улучшения — от 100 монет. На обычной сложности монеты ×1, на лёгкой ×0,7, на хардкоре ×1,5.',
- stitle:'Настройки',slang:'Язык',ssound:'Звук',smaster:'Общая громкость',ssfx:'Эффекты',smus:'Музыка',sctrl:'Управление',ssize:'Размер кнопок',ssm:'Маленькие',smd:'Средние',slg:'Большие',sop:'Прозрачность кнопок',sleft:'Газ и тормоз слева (для левшей)',svib:'Вибрация при ударах (Android)',
+ stitle:'Настройки',slang:'Язык',ssound:'Звук',smaster:'Общая громкость',ssfx:'Эффекты',smus:'Музыка',sctrl:'Управление',ssize:'Размер кнопок',ssm:'Маленькие',smd:'Средние',slg:'Большие',sop:'Прозрачность кнопок',sleft:'Газ и тормоз слева (для левшей)',svib:'Вибрация при ударах',
  play:'ИГРАТЬ',chooseworld:'Выбери мир',mainmenu:'← Главное меню',toworlds:'← Миры',wlocked:'Пройди предыдущий мир',sdiff:'Сложность',deasy:'Лёгкая',dnorm:'Обычная',dhard:'Хардкор',ddesc:{easy:'Байк крепкий, «козёл» держится сам, ветер слабый. Монеты ×0,7.',normal:'Колёса ломаются от жёстких приземлений, ветер и грязь заметны.',hard:'Всё ломается быстро, «козла» держишь сам, сильный ветер, жёсткие нормативы. Монеты ×1,5.'},sview:'Экран',sghost:'Призрак рекорда',smini:'Мини-карта',sshake:'Тряска при ударах',szoom:'Камера',snear:'Ближе',snorm:'Обычно',sfar:'Дальше',sprog:'Прогресс',sreset:'Сбросить прогресс',sreset2:'Точно? Нажми ещё раз (1 из 2)',sreset3:'Последнее предупреждение! Нажми ещё раз',sresetd:'Прогресс сброшен',sresetn:'Удалит рекорды, призраки, монеты, улучшения и открытые уровни.',date:'ru-RU'},
 en:{sub:'A scrapyard bike. Make it to the flag — then fix it.',intro:'Hard landings break your wheels, fork, handlebars and muffler. Damage carries over to the next level: finish to earn coins, repair the bike in the garage and spend the rest on upgrades.',
  mkeys:'Keyboard: ↑ throttle, ↓ brake (hold when stopped to reverse), ← → lean, Space jump, R restart, Esc pause.',note:'Play in Telegram: t.me/ScrapRiderBot',
@@ -355,7 +355,7 @@ en:{sub:'A scrapyard bike. Make it to the flag — then fix it.',intro:'Hard lan
  htips:'Tips',tips:['Lean forward on climbs or the bike will flip.','In the air, throttle lifts the nose and brake drops it. Land on both wheels or rear first.','Stuck? Reverse, build speed, or jump.'],
  hparts:'Damage',partsH:['<b>Wheels</b> crack on hard landings and come off at 0%.','<b>Fork</b> takes front-wheel hits: suspension gets soft, at 0% the wheel falls off.','<b>Handlebars</b> bend — leaning gets weaker.','<b>Muffler</b> scrapes the ground: it smokes and the engine loses power.','Damage carries over after a finish. After a crash the bike is restored to how it was at the start.'],
  hcoins:'Coins',coinsnote:'Spend coins in the garage: repairs cost about 1 coin per 1%, upgrades start at 100 coins. Coins ×1 on Normal, ×0.7 on Easy, ×1.5 on Hardcore.',
- stitle:'Settings',slang:'Language',ssound:'Sound',smaster:'Master volume',ssfx:'Effects',smus:'Music',sctrl:'Controls',ssize:'Button size',ssm:'Small',smd:'Medium',slg:'Large',sop:'Button opacity',sleft:'Gas and brake on the left (left-handed)',svib:'Vibrate on hits (Android)',
+ stitle:'Settings',slang:'Language',ssound:'Sound',smaster:'Master volume',ssfx:'Effects',smus:'Music',sctrl:'Controls',ssize:'Button size',ssm:'Small',smd:'Medium',slg:'Large',sop:'Button opacity',sleft:'Gas and brake on the left (left-handed)',svib:'Vibrate on hits',
  play:'PLAY',chooseworld:'Choose a world',mainmenu:'← Main menu',toworlds:'← Worlds',wlocked:'Finish the previous world',sdiff:'Difficulty',deasy:'Easy',dnorm:'Normal',dhard:'Hardcore',ddesc:{easy:'Tough bike, wheelies balance themselves, light wind. Coins ×0.7.',normal:'Hard landings break wheels, wind and mud really matter.',hard:'Everything breaks fast, you balance wheelies yourself, strong wind, tight par times. Coins ×1.5.'},sview:'Display',sghost:'Record ghost',smini:'Minimap',sshake:'Screen shake',szoom:'Camera',snear:'Closer',snorm:'Normal',sfar:'Farther',sprog:'Progress',sreset:'Reset progress',sreset2:'Sure? Tap again (1 of 2)',sreset3:'Last warning! Tap once more',sresetd:'Progress reset',sresetn:'Deletes records, ghosts, coins, upgrades and unlocked levels.',date:'en-US'},
 zh:{sub:'废铁摩托。冲到终点，再修好它。',intro:'落地太猛会摔坏车轮、前叉、车把和消音器。损坏会带到下一关：完成关卡获得金币，在车库修车，剩下的用来升级。',
  mkeys:'键盘：↑ 油门，↓ 刹车（停住时按住可倒车），← → 前后倾，空格 跳跃，R 重来，Esc 暂停。',note:'在 Telegram 中游玩：t.me/ScrapRiderBot',
@@ -379,7 +379,7 @@ zh:{sub:'废铁摩托。冲到终点，再修好它。',intro:'落地太猛会�
  htips:'技巧',tips:['上坡时向前倾，否则会翻车。','空中按油门车头抬起，按刹车车头下压。落地时两轮同时着地或后轮先着地。','卡住了？倒车加速，或者跳一下。'],
  hparts:'损坏',partsH:['<b>车轮</b>在猛烈落地时开裂，到 0% 会脱落。','<b>前叉</b>受前轮撞击：悬挂变软，到 0% 前轮脱落。','<b>车把</b>会弯曲，倾斜变弱。','<b>消音器</b>车底擦地会受损：冒烟，引擎动力下降。','完成关卡后损坏会保留。翻车后摩托恢复到本关开始时的状态。'],
  hcoins:'金币',coinsnote:'金币在车库使用：维修每 1% 约 1 金币，升级 100 金币起。普通难度金币 ×1，简单 ×0.7，硬核 ×1.5。',
- stitle:'设置',slang:'语言',ssound:'声音',smaster:'总音量',ssfx:'音效',smus:'音乐',sctrl:'操控',ssize:'按钮大小',ssm:'小',smd:'中',slg:'大',sop:'按钮透明度',sleft:'油门和刹车放左边（左手模式）',svib:'撞击时振动（安卓）',
+ stitle:'设置',slang:'语言',ssound:'声音',smaster:'总音量',ssfx:'音效',smus:'音乐',sctrl:'操控',ssize:'按钮大小',ssm:'小',smd:'中',slg:'大',sop:'按钮透明度',sleft:'油门和刹车放左边（左手模式）',svib:'撞击时振动',
  play:'开始游戏',chooseworld:'选择世界',mainmenu:'← 主菜单',toworlds:'← 世界',wlocked:'先通过上一个世界',sdiff:'难度',deasy:'简单',dnorm:'普通',dhard:'硬核',ddesc:{easy:'摩托结实，翘头自动保持平衡，风小。金币 ×0.7。',normal:'猛烈落地会摔坏车轮，风和泥地影响明显。',hard:'零件很快损坏，翘头靠自己平衡，大风，标准时间更严。金币 ×1.5。'},sview:'画面',sghost:'纪录幽灵',smini:'小地图',sshake:'撞击震屏',szoom:'镜头',snear:'更近',snorm:'正常',sfar:'更远',sprog:'进度',sreset:'重置进度',sreset2:'确定吗？再点一次（1/2）',sreset3:'最后警告！再点一次',sresetd:'进度已重置',sresetn:'将删除纪录、幽灵、金币、升级和已解锁关卡。',date:'zh-CN'}
 };
 const CFG_DEF={diff:'normal',lang:null,vol:80,sfx:100,mus:60,btn:'m',op:100,left:false,vib:true,ghost:true,mini:true,shake:true,zoom:'f'};
@@ -398,7 +398,12 @@ if(cfg.zoomv!==2){cfg.zoom='f';cfg.zoomv=2;saveCfg()}
 function T(k,...a){const d=I18N[cfg.lang]||I18N.ru;let v=d[k]!==undefined?d[k]:I18N.ru[k];if(typeof v==='string')v=v.replace(/\{(\d)\}/g,(m,i)=>a[+i]);return v}
 const lvName=i=>T('levelsN')[LID(i)];
 const lvLabel=i=>cfg.lang==='zh'?'第 '+(i+1)+' 关 · '+lvName(i):T('level')+' '+(i+1)+' · '+lvName(i);
-function vib(ms){if(!cfg.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+/* Вибрация: в Telegram — через HapticFeedback (работает и на Android, и на iPhone), в браузере — navigator.vibrate */
+function vib(ms){if(!cfg.vib)return;
+  const H=window.TG&&TG.HapticFeedback;
+  if(H){try{if(Array.isArray(ms)){H.notificationOccurred('error');setTimeout(()=>{try{H.impactOccurred('heavy')}catch(e){}},180)}
+    else H.impactOccurred(ms<40?'light':ms<90?'medium':'heavy')}catch(e){}return}
+  try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- уровни ---------- */
 // операции трассы: [тип, длина, параметр]
@@ -494,7 +499,7 @@ const Snd=(()=>{
     const rpm=Math.min(1,w/46),f=38+rpm*95+(gas?18:0);
     eng.o1.frequency.setTargetAtTime(f,t0,0.04);eng.o2.frequency.setTargetAtTime(f*0.5,t0,0.04);
     eng.lp.frequency.setTargetAtTime(380+rpm*900+(gas?500:0)+(100-muf)*6,t0,0.05);
-    const loud=(gas?0.13:0.07)*(1+(100-muf)/120);eng.g.gain.setTargetAtTime(loud,t0,0.06);
+    const loud=(gas?0.13:0.07)*(1+(100-muf)/120)*0.6;eng.g.gain.setTargetAtTime(loud,t0,0.06);
     eng.dg.gain.setTargetAtTime((100-muf)/100*0.6,t0,0.1);eng.cg.gain.setTargetAtTime(1-(100-muf)/250,t0,0.1);
     if(muf<55){eng.popT-=dt;if(eng.popT<=0){eng.popT=0.12+Math.random()*(muf/40);if(!gas||Math.random()<0.4){noise(t0,0.06,900,1.5,0.35*(1-muf/100));tone(t0,0.05,120,60,'square',0.12)}}}}
   function engineOff(){if(eng&&ac){eng.g.gain.setTargetAtTime(0,ac.currentTime,0.08)}}
