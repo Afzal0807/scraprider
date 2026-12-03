@@ -7,7 +7,7 @@
 <script>
 /* Автообновление: GitHub и Telegram держат старую копию страницы до 10 минут.
    При запуске сверяем версию с version.json и, если вышла новая, один раз перезагружаемся со свежей копией. */
-window.GAME_VERSION='2026-12-03-4';
+window.GAME_VERSION='2026-12-03-5';
 (function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(j&&j.v&&j.v!==window.GAME_VERSION&&!sessionStorage.getItem('upd-'+j.v)){sessionStorage.setItem('upd-'+j.v,'1');
     location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(function(){})}catch(e){}})();
@@ -275,7 +275,7 @@ h2{font-size:30px}
   <div class="card">
     <h2 data-t="pause"></h2>
     <p id="pInfo"></p>
-    <div class="lv"><button class="btn" id="pResume" data-t="resume"></button><button class="btn alt" id="pRestart" data-t="restart"></button><button class="btn alt" id="pHelp" data-t="help"></button><button class="btn alt" id="pSet" data-t="settings"></button><button class="btn alt" id="pMenu" data-t="levels"></button></div>
+    <div class="lv"><button class="btn" id="pResume" data-t="resume"></button><button class="btn alt" id="pRestart" data-t="restart"></button><button class="btn alt" id="pHelp" data-t="help"></button><button class="btn alt" id="pSet" data-t="settings"></button><button class="btn alt" id="pGarage" data-t="garage"></button><button class="btn alt" id="pMenu" data-t="levels"></button></div>
     <div class="keys" data-t="pkeys"></div>
   </div>
 </div>
@@ -743,7 +743,7 @@ function finish(){state='done';
   const L=[[T('pfinish'),PAY.finish],[T('pstars',st),PAY.star*st]];
   if(first)L.push([T('pfirst'),PAY.first]);else if(prev!==null&&t<prev)L.push([T('precord'),PAY.record]);
   addTricks(L);for(const x of L)x[1]=Math.max(1,Math.round(x[1]*DF().coin));const coins=L.reduce((a,x)=>a+x[1],0);save.coins+=coins;finishInfo.lines=L;
-  for(const [k] of PARTS)save.hp[k]=Math.round(bike.parts[k].hp);saveGame();
+  for(const [k] of PARTS){const p=bike.parts[k];if(!p.pitFixed)save.hp[k]=Math.round(p.hp)}saveGame();
   finishInfo.coins=coins;Snd.finish();
   showResult(true,'',st)}
 let finishInfo=null;
@@ -829,7 +829,9 @@ function fixPart(k,mult){const need=100-save.hp[k];if(need<=0)return;const pts=M
 $('garage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.fix){if(b.dataset.fix==='all')for(const [k,,m] of PARTS)fixPart(k,m);else{const P=PARTS.find(p=>p[0]===b.dataset.fix);fixPart(P[0],P[2])}saveGame();Snd.coin();garage(garageFrom)}
   else if(b.dataset.up){const k=b.dataset.up,l=save.up[k];if(l<3&&save.coins>=UPCOST[l]){save.coins-=UPCOST[l];save.up[k]++;saveGame();Snd.coin();garage(garageFrom)}}
-  else if(b.id==='gBack'){if(garageFrom==='result'){$('garage').hidden=true;$('result').hidden=false;$('rReward').textContent=T('coinscnt',save.coins);$('rList').innerHTML=''}else if(garageFrom==='title')title();else menu(menuFrom)}});
+  else if(b.id==='gBack'){if(garageFrom==='result'){$('garage').hidden=true;$('result').hidden=false;$('rReward').textContent=T('coinscnt',save.coins);$('rList').innerHTML=''}else if(garageFrom==='title')title();else if(garageFrom==='pause'){
+    for(const [k] of PARTS){const p=bike.parts[k];if(!p)continue;if(p.off){if(save.hp[k]>0)p.pitFixed=true}else p.hp=save.hp[k]}
+    $('garage').hidden=true;$('pause').hidden=false}else menu(menuFrom)}});
 
 /* ---------- шаг физики ---------- */
 function grounded(b){for(let e=b.getContactList();e;e=e.next)if(e.contact.isTouching()&&e.other.getFixtureList().getUserData()==='ground')return true;return false}
@@ -1231,6 +1233,8 @@ $('setBody').addEventListener('input',e=>{const r=e.target.dataset.rng;if(r){cfg
 $('setBody').addEventListener('change',e=>{const k=e.target.dataset.tg;if(k){cfg[k]=e.target.checked;saveCfg();applyCfg();if(k==='vib'&&cfg.vib)vib(60)}});
 $('sBack').onclick=()=>{$('settings').hidden=true;if(setFrom==='menu')menu(menuFrom);else if(setFrom==='title'){$('title').hidden=false;renderDiff()}else $(setFrom).hidden=false};
 $('tSet').onclick=()=>{Snd.init();openSettings('title')};$('pSet').onclick=()=>openSettings('pause');
+/* Гараж из паузы: показывает текущее состояние байка в этом заезде, ремонт применяется сразу */
+$('pGarage').onclick=()=>{for(const [k] of PARTS){const p=bike.parts[k];if(p)save.hp[k]=Math.round(p.off?0:p.hp)}$('pause').hidden=true;garage('pause')};
 let helpFrom=null;
 function help(from){helpFrom=from;
   $('helpBody').innerHTML='<h2>'+T('help')+'</h2><p>'+T('hintro')+'</p><h3>'+T('hctrl')+'</h3><table>'+T('ctrl').map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>'+
