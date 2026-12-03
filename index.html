@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Scrap Rider</title>
+<script>
+/* Автообновление: GitHub и Telegram держат старую копию страницы до 10 минут.
+   При запуске сверяем версию с version.json и, если вышла новая, один раз перезагружаемся со свежей копией. */
+window.GAME_VERSION='2026-12-03-4';
+(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.v&&j.v!==window.GAME_VERSION&&!sessionStorage.getItem('upd-'+j.v)){sessionStorage.setItem('upd-'+j.v,'1');
+    location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(function(){})}catch(e){}})();
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 /* Telegram Mini App: полноэкранный режим, безопасные отступы, сохранение прогресса в облаке Telegram. */
