@@ -62,7 +62,21 @@
   .parts{width:146px!important;gap:0!important;padding:3px 8px!important}
   .parts .bar{font-size:10px;line-height:1.12}
   .ib{width:38px!important;height:38px!important}
+  /* здоровье байка — рядом со временем слева, а не посередине над гонщиком */
+  .hud .parts{margin-right:auto}
+  /* заставка: логотип слева, сложность и кнопки справа — всё помещается без прокрутки */
+  .tcard{width:min(860px,100%)!important;grid-template-columns:1fr 1fr;column-gap:28px!important;row-gap:10px!important;align-items:center;
+         grid-template-areas:"logo diff" "logo play" "sub row" "foot row"}
+  .tcard .logo{grid-area:logo}.tcard .tsub{grid-area:sub}.tcard .tdiff{grid-area:diff}
+  .tcard .btn.play{grid-area:play;min-height:52px!important}.tcard .trow{grid-area:row}.tcard .tfoot{grid-area:foot}
+  .logo span:first-child,.logo span:last-child{font-size:clamp(44px,15vh,80px)!important}
+  .tdiff{padding:10px!important}.tdiff p{font-size:12px!important;margin-top:6px!important}
+  .trow .btn{min-height:42px!important}
 }
+/* меню: если не помещается по высоте — прокручивается, а не обрезается */
+.ov{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ov>*{margin:auto}
+.card{max-height:calc(100dvh - 32px - var(--tgt,0px) - var(--tgb,0px))!important}
 .ov{padding-top:calc(16px + var(--tgt,0px))!important;padding-bottom:calc(16px + var(--tgb,0px))!important}
 </style>
 <script>
