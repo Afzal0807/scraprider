@@ -18,6 +18,9 @@
   var root=document.documentElement;
   function ins(){var s=tg.safeAreaInset||{},c=tg.contentSafeAreaInset||{};
     root.style.setProperty('--tgt',((s.top||0)+(c.top||0))+'px');
+    root.style.setProperty('--tgst',(s.top||0)+'px');
+    // в полноэкранном режиме у Telegram сверху свои кнопки «Закрыть» и «⋯» — оставляем им место по бокам
+    root.style.setProperty('--tgcl',(c.top?138:0)+'px');root.style.setProperty('--tgcr',(c.top?114:0)+'px');
     root.style.setProperty('--tgb',((s.bottom||0)+(c.bottom||0))+'px');
     root.style.setProperty('--tgl',((s.left||0)+(c.left||0))+'px');
     root.style.setProperty('--tgr',((s.right||0)+(c.right||0))+'px')}
@@ -48,11 +51,16 @@
   body.bs-l{--gas:clamp(74px,25vh,112px)!important;--pad:clamp(60px,20vh,92px)!important;--jump:60px!important}
   #mm{height:44px!important;bottom:calc(12px + var(--tgb,0px) + var(--nb,0px) + (var(--pad) - 44px) / 2)!important;
       width:min(520px, calc(100% - 3 * var(--pad) - var(--gas) - 96px - var(--tgl,0px) - var(--tgr,0px)))!important}
-  .hud{padding-top:calc(6px + var(--tgt,0px))!important;gap:8px!important}
+  /* панели поднимаем в одну строку с кнопками Telegram, между «Закрыть» и «⋯» */
+  .hud{padding-top:calc(6px + var(--tgst,0px))!important;gap:8px!important;flex-wrap:nowrap!important;
+       padding-left:calc(12px + var(--tgl,0px) + var(--tgcl,0px))!important;padding-right:calc(12px + var(--tgr,0px) + var(--tgcr,0px))!important}
+  .hud .chip{padding:4px 9px!important}
+  .hud .delta:empty{display:none}
+  .hud .delta{min-height:0!important;margin-top:1px!important;font-size:11px!important}
   .hud .chip{font-size:12px}
   .hud .big{font-size:19px}
-  .parts{width:150px!important;gap:1px!important;padding:4px 8px!important}
-  .parts .bar{font-size:11px;line-height:1.15}
+  .parts{width:146px!important;gap:0!important;padding:3px 8px!important}
+  .parts .bar{font-size:10px;line-height:1.12}
   .ib{width:38px!important;height:38px!important}
 }
 .ov{padding-top:calc(16px + var(--tgt,0px))!important;padding-bottom:calc(16px + var(--tgb,0px))!important}
